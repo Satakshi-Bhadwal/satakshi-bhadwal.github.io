@@ -1,4 +1,4 @@
-// One request, as a paper bird, flying down through six paper layers. The page scrolls normally;
+// One request, as a paper bird, flying left to right across six paper layers. The page scrolls normally;
 // the scroll position decides which layer is open. Without WebGL the page stays a plain list.
 import * as T from "three";
 import { RoundedBoxGeometry } from "./vendor/RoundedBoxGeometry.js";
@@ -14,7 +14,7 @@ addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.open) { menu
 menu.addEventListener("click", (e) => { if (e.target.closest("a")) menu.open = false; });
 $("[data-copy]").onclick = async (e) => { const b = e.currentTarget; try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copied"; } catch { b.textContent = b.dataset.copy; } setTimeout(() => { b.textContent = "Copy email address"; }, 2500); };
 const bar = $(".bar"), over = () => bar.classList.toggle("over", $(".work").getBoundingClientRect().top < 60); addEventListener("scroll", over, { passive: true }); over();
-const steps = $$(".step"), rail = $$(".rail a"), route = $(".rail").style;
+const steps = $$(".step"), rail = $$(".rail a"), nav = $(".rail"), route = nav.style;
 let react = () => {};
 addEventListener("demo", (e) => {
   const step = e.target.closest(".step"), i = steps.indexOf(step); if (i < 1) return;
@@ -35,7 +35,7 @@ gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFSoftShadowMap; gl.toneMapp
 const scene = new T.Scene(), cam = new T.PerspectiveCamera(26, 1, 1, 200);
 
 // ------------------------------------------------------------ six sheets
-const N = 6, GAP = 8.5, tops = ["#ff7a66", "#3f9bff", "#ffc42e", "#8f6df2", "#ff86b3", "#3d4f8f"];
+const N = 6, tops = ["#ff7a66", "#3f9bff", "#ffc42e", "#8f6df2", "#ff86b3", "#3d4f8f"];
 const sheets = tops.map((c) => {
   const g = group(scene), slab = new T.ExtrudeGeometry(round(9, 7, .9), { depth: .16, bevelEnabled: false, curveSegments: 12 }); slab.rotateX(-Math.PI / 2);
   mesh(slab, c, 0, 0, 0, g); [.18, .34].forEach((y, i) => { const under = mesh(slab, WHITE, 0, -y, 0, g); under.scale.set(1 - i * .012, .7, 1 - i * .012); });
@@ -124,15 +124,17 @@ sheets.forEach(({ pop }, i) => { const [a, b, c] = lands[i]; peak(pop, 3.1, -2.7
 const bird = new T.Group(); scene.add(bird); const body = crane(bird); bird.scale.setScalar(.7);
 // Where it goes: past the edge of each sheet, then a turn above the scene.
 const perch = [[0, 1.6, 1.4], [-2.7, 3.5, .9], [2.9, 4, .8], [0, 4.6, -.4], [-3.4, 4.5, .2], [-2.7, 4.2, 0], [3.6, 5, -.6], [0, 2.1, 1.2]];
-const layerY = (i, open) => -i * lerp(.62, GAP, open);
+// Closed, the layers are a stack. Open, they stand in a row that runs exactly left to right on the screen.
+const VIEW = .55, rowX = Math.cos(VIEW), rowZ = -Math.sin(VIEW); let gap = 19;
+const layerAt = (i, open, out) => out.set(i * gap * open * rowX, -i * .62 * (1 - smoothstep(open, .6, 1)), i * gap * open * rowZ), A = new T.Vector3(), B = new T.Vector3();
 const spot = new T.Vector3(), prev = new T.Vector3(), aim = new T.Vector3();
 const at = (s, open, out) => {
-  const i = clamp(Math.floor(s), 0, 6), f = clamp(s - i, 0, 1), k = f * f * (3 - 2 * f), a = perch[i], b = perch[i + 1], ya = i ? layerY(i - 1, open) : 0, yb = i === 6 ? 0 : layerY(i, open);
-  const side = Math.sin(k * Math.PI), dir = i % 2 ? -1 : 1; return out.set(lerp(a[0], b[0], k) + side * 5.6 * dir * open, lerp(ya + a[1], yb + b[1], k), lerp(a[2], b[2], k) + side * 3 * open);
+  const i = clamp(Math.floor(s), 0, 6), f = clamp(s - i, 0, 1), k = f * f * (3 - 2 * f), a = perch[i], b = perch[i + 1]; i ? layerAt(i - 1, open, A) : A.set(0, 0, 0); i === 6 ? B.set(0, 0, 0) : layerAt(i, open, B);
+  const side = Math.sin(k * Math.PI) * open, wave = Math.sin(k * TAU) * open; return out.set(lerp(A.x + a[0], B.x + b[0], k), lerp(A.y + a[1], B.y + b[1], k) + side * .5 + wave * .7, lerp(A.z + a[2], B.z + b[2], k) + side * 1.5);
 };
 let joy = 0, wing = 0;
 // The route, as paper dots that colour in behind the bird.
-const DOTS = 150, trail = new T.InstancedMesh(new T.OctahedronGeometry(.075), new T.MeshBasicMaterial({ toneMapped: false }), DOTS), dummy = new T.Object3D(), warm = new T.Color("#ff5d47"), pale = new T.Color("#ffffff"); trail.frustumCulled = false; scene.add(trail);
+const DOTS = 150, trail = new T.InstancedMesh(new T.OctahedronGeometry(.075), new T.MeshBasicMaterial({ toneMapped: false }), DOTS), dummy = new T.Object3D(), warm = new T.Color("#ff5d47"), pale = new T.Color("#ffffff"); trail.frustumCulled = false; for (let i = 0; i < DOTS; i++) trail.setColorAt(i, pale); scene.add(trail);
 
 // ------------------------------------------------------ light and camera
 const skies = ["#cfe0ff", "#ffd9d1", "#cfe6ff", "#fff0c4", "#e2d8ff", "#ffdbe8", "#1f2a52", "#cfe0ff"].map((c) => new T.Color(c)); scene.background = skies[0].clone(); scene.fog = new T.Fog(skies[0].clone(), 34, 62);
@@ -147,6 +149,20 @@ const where = () => {
   const p = clamp((y - marks[i][0]) / marks[i][1], 0, 1); if (i === 0) return smoothstep(p, .62, 1) * .5; if (i === 7) return 6.5 + smoothstep(p, 0, .4) * .5;
   return i - .5 + smoothstep(p, 0, .3) * .5 + smoothstep(p, .8, 1) * .5;
 };
+// Sideways ways to travel: arrow buttons, arrow keys, a swipe, or a sideways scroll. All of them just scroll the page.
+let gliding = 0; const stop = () => { cancelAnimationFrame(gliding); gliding = 0; };
+const glide = (to) => { stop(); const from = scrollY, far = Math.abs(to - from), t0 = performance.now(), time = Math.min(2200, 750 + far / innerHeight * 260); if (still || far < 2) return scrollTo({ top: to, behavior: "instant" }); const tick = (now) => { const k = clamp((now - t0) / time, 0, 1); scrollTo({ top: from + (to - from) * (k < .5 ? 4 * k * k * k : 1 - (2 - 2 * k) ** 3 / 2), behavior: "instant" }); gliding = k < 1 ? requestAnimationFrame(tick) : 0; }; gliding = requestAnimationFrame(tick); };
+["wheel", "touchstart", "pointerdown"].forEach((n) => addEventListener(n, stop, { passive: true }));
+document.addEventListener("click", (e) => { const a = e.target.closest('a[href^="#"]'), i = a ? steps.findIndex((s) => "#" + s.id === a.getAttribute("href")) : -1; if (i < 0 || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); history.replaceState(null, "", i ? "#" + steps[i].id : location.pathname); go(i); });
+const cards = steps.map((s) => s.firstElementChild), go = (i) => { i = clamp(i, 0, 7); glide(i ? marks[i][0] + marks[i][1] * .55 - innerHeight / 2 : 0); }, travelling = () => scrollY < marks[7][0] + marks[7][1] - innerHeight * .8, own = "input, textarea, select, .chips, .compare";
+$$(".rail button").forEach((b) => { b.onclick = () => go(Math.round(where()) + Number(b.dataset.go)); });
+addEventListener("keydown", (e) => { const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!k || e.altKey || e.ctrlKey || e.metaKey || !travelling() || e.target.closest?.(own)) return; e.preventDefault(); if (!gliding) go(Math.round(where()) + k); });
+addEventListener("wheel", (e) => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || e.shiftKey || !travelling() || e.target.closest(".chips")) return; e.preventDefault(); scrollBy({ top: e.deltaX, behavior: "instant" }); }, { passive: false });
+let touch = null, rest; addEventListener("touchstart", (e) => { touch = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY, own: e.target.closest?.(own) } : null; clearTimeout(rest); }, { passive: true });
+addEventListener("touchend", (e) => { const t = touch, p = e.changedTouches[0]; touch = null; if (!t) return; const x = p.clientX - t.x, y = p.clientY - t.y; if (!t.own && travelling() && Math.abs(x) > 50 && Math.abs(x) > Math.abs(y) * 1.6) go(Math.round(where()) - Math.sign(x)); else settle(); }, { passive: true });
+// Stopping between two layers glides on to the nearer one.
+const settle = () => { clearTimeout(rest); rest = setTimeout(() => { const s = where(); if (!touch && !gliding && !still && travelling() && Math.abs(s - Math.round(s)) > .02) go(Math.round(s)); }, 260); }; addEventListener("scroll", settle, { passive: true });
+cards.forEach((c, i) => c.addEventListener("focusin", () => { if (!c.classList.contains("here")) go(i); }));
 let S = where(), last = performance.now(), W = 0, H = 0, dark = false, heading = 0;
 const resize = () => { const w = innerWidth, h = innerHeight; if (w === W && Math.abs(h - H) < 90 && h <= H && matchMedia("(pointer: coarse)").matches) return; W = w; H = h; gl.setPixelRatio(Math.min(devicePixelRatio, 2)); gl.setSize(w, h, false); }; addEventListener("resize", resize); resize();
 const look = new T.Vector3();
@@ -154,39 +170,47 @@ let turn = 0;
 function frame(now) {
   const dt = Math.min((now - last) / 1000, .05), t = still ? 0 : now / 1000; last = now;
   if (scrollY > marks[7][0] + marks[7][1] + 50) return; // the stack is covered
-  const goal = where(); S = still ? goal : S + (goal - S) * (1 - Math.exp(-dt * 5)); if (Math.abs(goal - S) < .0004) S = goal;
+  const goal = still ? Math.round(where()) : where(); S = still ? goal : S + (goal - S) * (1 - Math.exp(-dt * 4.2)); if (Math.abs(goal - S) < .0004) S = goal;
   // 0 closed, 1 to 6 open at a layer, 7 closed again
   const open = smoothstep(S, 0, 1) * (1 - smoothstep(S, 6.05, 7)), here = clamp(S - 1, 0, N - 1);
-  sheets.forEach(({ g, pop }, i) => { g.position.y = layerY(i, open); g.rotation.y = (1 - open) * ((i % 2 ? .06 : -.05) + i * .035); const near = smoothstep(1.35 - Math.abs(S - 1 - i), .45, 1.1); pop.scale.set(1, Math.max(.001, near), 1); pop.visible = near > .01; });
+  // Camera: fits the open sheet into the space the card leaves free.
+  const w = innerWidth, h = innerHeight, low = h <= 520 && w >= 600, phone = w <= 860 && !low, cardEl = steps[clamp(Math.round(S), 0, 7)].firstElementChild;
+  const left = phone ? 0 : low ? Math.min(400, w * .55) : (S < .5 || S > 6.5 ? w * .42 : 420 + w * .05), roomW = w - left, top = phone ? 112 : 70, cardH = phone ? Math.min(cardEl.offsetHeight + 20, h * .72) : 0, foot = phone ? cardH : low ? 0 : 70, roomH = Math.max(150, h - top - foot);
+  const needW = lerp(phone ? 12 : 13.4, 12.4, open), needH = lerp(8.6, 8.8, open), tan = Math.tan(cam.fov * Math.PI / 360), dist = Math.max(needW / (2 * tan) * h / roomW, needH / (2 * tan) * h / roomH) * (still ? 1 : 1 + Math.sin(clamp((S % 1), 0, 1) * Math.PI) * .12 * open);
+  // Far enough apart that the neighbours wait just outside the screen.
+  gap = Math.max(17, tan * dist * (w + left) / h + 6.6);
+  sheets.forEach(({ g, pop }, i) => { layerAt(i, open, g.position); g.rotation.y = (1 - open) * ((i % 2 ? .06 : -.05) + i * .035); const near = smoothstep(1.35 - Math.abs(S - 1 - i), .45, 1.1); pop.scale.set(1, Math.max(.001, near), 1); pop.visible = near > .01; g.position.y -= (1 - near) * open * 2.4; });
   for (let i = 0; i < N; i++) if (Math.abs(S - 1 - i) < 1.4) { const target = Math.max(0, state[i]); shown[i] = still ? target : i === 4 || i === 5 ? shown[i] + clamp(target - shown[i], -dt * 3, dt * .55) : shown[i] + (target - shown[i]) * Math.min(1, dt * 8); play[i](shown[i], t, dt); }
 
   // Bird
   at(S, open, spot); prev.copy(bird.position); joy = Math.max(0, joy - dt / 1.5); const j = still ? 0 : (1 - joy) * TAU, loop = joy > 0;
   bird.position.set(spot.x + (loop ? Math.sin(j) * 1.1 : 0) + Math.sin(t * .9) * .12, spot.y + (loop ? (1 - Math.cos(j)) * .7 : 0) + Math.sin(t * 1.7) * .14, spot.z);
-  aim.subVectors(bird.position, prev); const speed = aim.length() / Math.max(dt, .001), want = speed > 1.2 ? Math.atan2(aim.x, aim.z) : -.75 + Math.sin(t * .5) * .3; heading += Math.atan2(Math.sin(want - heading), Math.cos(want - heading)) * Math.min(1, dt * 5);
+  aim.subVectors(bird.position, prev); const speed = aim.length() / Math.max(dt, .001), want = speed > 1.2 ? Math.atan2(aim.x, aim.z) : (S < .5 || S > 6.5 ? -.75 : 1.5) + Math.sin(t * .5) * .3; heading += Math.atan2(Math.sin(want - heading), Math.cos(want - heading)) * Math.min(1, dt * 5);
   bird.rotation.set(clamp(-aim.y / Math.max(dt, .001) * .05, -.7, .7) + (loop ? -j : 0), heading, 0, "YXZ"); wing += dt * (5 + Math.min(speed, 9)); body.beat(still ? 1 : wing); drift.forEach(([c, k]) => { c.position.z = -2.65 + Math.sin(t * .4 + k) * .12; c.rotation.z = Math.sin(t * .6 + k) * .04; });
   trail.visible = open > .5; if (trail.visible) { for (let i = 0; i < DOTS; i++) { const s = i / (DOTS - 1) * 6; at(s, open, dummy.position); const d = Math.abs(s - S); dummy.scale.setScalar(clamp(d * 3 - .3, 0, 1) * (open - .5) * 2 * (Math.abs(s - Math.round(s)) < .2 && Math.round(s) > 0 ? 0 : 1)); dummy.updateMatrix(); trail.setMatrixAt(i, dummy.matrix); trail.setColorAt(i, s < S ? warm : pale); } trail.instanceMatrix.needsUpdate = trail.instanceColor.needsUpdate = true; }
 
-  // Camera: fits the open sheet into the space the card leaves free.
-  const w = innerWidth, h = innerHeight, low = h <= 520 && w >= 600, phone = w <= 860 && !low, cardEl = steps[clamp(Math.round(S), 0, 7)].firstElementChild;
-  const left = phone ? 0 : low ? Math.min(400, w * .55) : (S < .5 || S > 6.5 ? w * .42 : 420 + w * .05), roomW = w - left, top = phone ? 112 : 70, cardH = phone ? Math.min(cardEl.offsetHeight + 20, h * .72) : 0, roomH = Math.max(150, h - top - cardH);
-  const needW = lerp(phone ? 12 : 13.4, 12.4, open), needH = lerp(8.6, 8.8, open), tan = Math.tan(cam.fov * Math.PI / 360), dist = Math.max(needW / (2 * tan) * h / roomW, needH / (2 * tan) * h / roomH) * (still ? 1 : 1 + Math.sin(clamp((S % 1), 0, 1) * Math.PI) * .12 * open);
   drag.x += (drag.to - drag.x) * Math.min(1, dt * 3); const high = lerp(.52, .42, open);
-  look.set(0, lerp(-.9, -here * GAP + 1.6, open), 0); frameShift(w, h, left, top, cardH);
+  layerAt(here, open, look); look.y = lerp(-.9, 1.6, open); frameShift(w, h, left, top, foot);
   // Turning while closed must not snap when it opens, so the turn eases back to the front.
-  turn += ((1 - open) * (still ? .4 : Math.sin(t * .25) * .9) - turn) * Math.min(1, dt * 4); const a = .55 + drag.x + turn;
+  turn += ((1 - open) * (still ? .4 : Math.sin(t * .25) * .9) - turn) * Math.min(1, dt * 4); const a = VIEW + drag.x + turn;
   cam.position.set(look.x + Math.sin(a) * Math.cos(high) * dist, look.y + Math.sin(high) * dist, look.z + Math.cos(a) * Math.cos(high) * dist); cam.lookAt(look); cam.far = dist + 70; scene.fog.near = dist + 5; scene.fog.far = dist + 26; cam.aspect = w / h; cam.updateProjectionMatrix();
   sun.position.set(look.x + 7, look.y + 15, look.z + 8); sun.target.position.copy(look);
   const k = clamp(Math.floor(S), 0, 6); scene.background.lerpColors(skies[k], skies[k + 1], smoothstep(S - k, .3, .7)); scene.fog.color.copy(scene.background); document.body.style.setProperty("--bg", "#" + scene.background.getHexString());
-  root.classList.toggle("inside", S > .5 && S < 6.5); const night = S > 5.5 && S < 6.5; if (night !== dark) { dark = night; root.classList.toggle("dark", dark); }
+  const inside = S > .5 && S < 6.5; root.classList.toggle("inside", inside); if (nav.inert === inside) nav.inert = !inside; const night = S > 5.5 && S < 6.5; if (night !== dark) { dark = night; root.classList.toggle("dark", dark); }
+  // Waiting cards keep a trace of opacity: at zero the browser would only draw them, with a pause, when they arrive. They wait in place, not off screen, for the same reason.
+  cards.forEach((c, i) => { const d = clamp(i - S, -1, 1).toFixed(3); if (c.dataset.d === d) return; c.dataset.d = d; c.style.setProperty("--d", Math.abs(d) > .7 ? 0 : d); c.style.setProperty("--o", clamp(1.25 - Math.abs(d) * 2.6, .0015, 1).toFixed(4)); c.classList.toggle("here", Math.abs(d) < .3); });
   route.setProperty("--at", clamp(S - 1, 0, 5).toFixed(3)); rail.forEach((r, i) => { const on = Math.round(S) === i + 1; if (r.classList.contains("on") !== on) { r.classList.toggle("on", on); on ? r.setAttribute("aria-current", "step") : r.removeAttribute("aria-current"); } });
   gl.render(scene, cam);
 }
 const shift = { x: null, y: 0 };
 function frameShift(w, h, left, top, cardH) { const x = -left / 2, y = (cardH - top) / 2; if (shift.x === null || still) { shift.x = x; shift.y = y; } else { shift.x += (x - shift.x) * .08; shift.y += (y - shift.y) * .08; } cam.setViewOffset(w, h, shift.x, shift.y, w, h); }
-$("#scene").addEventListener("webglcontextlost", () => { gl.setAnimationLoop(null); root.classList.remove("live"); });
+$("#scene").addEventListener("webglcontextlost", () => { gl.setAnimationLoop(null); nav.inert = false; root.classList.remove("live"); });
 // Draw once while still covered, then tell the loading bird where the real one is waiting.
-await breathe(); await gl.compileAsync(scene, cam); fold("models"); await breathe(); last = performance.now(); frame(last); gl.setAnimationLoop(frame);
+await breathe(); await gl.compileAsync(scene, cam); fold("models");
+
+// Draw the first two layers once behind the loading screen, so the first glide never stutters.
+trail.visible = true; for (const { g, pop } of sheets.slice(0, 2)) { sheets.forEach((o) => { o.g.visible = o.g === g; }); pop.visible = true; pop.scale.setScalar(1); const all = []; g.traverse((m) => { if (m.isMesh) all.push([m, m.frustumCulled, m.visible]); m.isMesh && (m.frustumCulled = false, m.visible = true); }); sun.shadow.camera.updateProjectionMatrix(); gl.render(scene, cam); all.forEach(([m, c, v]) => { m.frustumCulled = c; m.visible = v; }); await breathe(); }
+sheets.forEach(({ g }) => { g.visible = true; }); last = performance.now(); frame(last); gl.setAnimationLoop(frame);
 const seen = () => { const p = bird.position.clone().project(cam); return [(p.x + 1) / 2 * innerWidth, (1 - p.y) / 2 * innerHeight]; };
 fold("scene", S < .5 ? seen : null);
 }

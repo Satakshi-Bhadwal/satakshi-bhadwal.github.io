@@ -2,7 +2,7 @@
 
 Two versions of one site.
 
-- `index.html`: the interactive version, a paper bird carrying a request through six layers
+- `index.html`: the interactive version, a paper bird carrying a request left to right across six layers
 - `simple/`: the same facts, laid out like developer documentation
 
 Preview:

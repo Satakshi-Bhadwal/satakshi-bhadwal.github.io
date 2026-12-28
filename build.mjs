@@ -49,11 +49,11 @@ ${veil}
   <a class="btn cv" href="${P.resume}">Resume</a>
   <details><summary>Contact</summary><div class="menu"><a href="${mail}">Email me</a><button type="button" data-copy="${P.email}">Copy email address</button><a href="${P.linkedin}">LinkedIn</a><a href="${P.github}">GitHub</a><a href="${P.resume}">Resume</a></div></details>
 </header>
-<nav class="rail" aria-label="Layers"><div class="route" aria-hidden="true">${bird}</div>${layers.map((l, i) => `<a href="#${l.id}" style="--c:${colours[i]}" aria-label="${l.name}"><span>${l.name}</span><svg viewBox="0 0 52 34" aria-hidden="true"><path class="under" d="M26 9 48 20 26 31 4 20z"/><path class="top" d="M26 4 48 15 26 26 4 15z"/><path class="tick" d="m19 15 5 4 9-8"/></svg></a>`).join("")}</nav>
+<nav class="rail" aria-label="Layers"><button type="button" data-go="-1" aria-label="Previous layer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button><div class="sheets"><div class="route" aria-hidden="true">${bird}</div>${layers.map((l, i) => `<a href="#${l.id}" style="--c:${colours[i]}" aria-label="${l.name}"><span>${l.name}</span><svg viewBox="0 0 52 34" aria-hidden="true"><path class="under" d="M26 9 48 20 26 31 4 20z"/><path class="top" d="M26 4 48 15 26 26 4 15z"/><path class="tick" d="m19 15 5 4 9-8"/></svg></a>`).join("")}</div><button type="button" data-go="1" aria-label="Next layer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></nav>
 <main>
   <section class="step intro" id="top"><div class="card">
     <h1>${esc(P.headline)}</h1>
-    <p>I'm Satakshi, a full stack engineer. Follow one request as it flies down through six layers, and try what I build in each.</p>
+    <p>I'm Satakshi, a full stack engineer. Follow one request as it flies across six layers, and try what I build in each.</p>
     <div class="acts"><a class="btn hot" href="#${layers[0].id}">Send the request</a><a class="btn line" href="#work">See my work</a></div>
   </div></section>
 ${layers.map((l, i) => `  <section class="step" id="${l.id}"><div class="card">
