@@ -6,19 +6,56 @@
 <title>Satakshi Bhadwal, Full Stack Engineer</title>
 <meta name="description" content="Full stack engineer with 4+ years on production platforms for travel, e-commerce and SaaS clients. I work from the React screen down to the AWS server, and own what I ship.">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta property="og:type" content="website"><meta property="og:title" content="Satakshi Bhadwal, Full Stack Engineer"><meta property="og:description" content="Full stack engineer with 4+ years on production platforms for travel, e-commerce and SaaS clients. I work from the React screen down to the AWS server, and own what I ship."><meta property="og:image" content="https://satakshi-bhadwal.github.io/assets/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Figtree:wght@400..700&family=JetBrains+Mono:wght@400..700&display=swap">
 <link rel="stylesheet" href="assets/base.css?v=92f3c3bb">
-<link rel="stylesheet" href="world/world.css?v=c37935d9">
-<style>.fold{margin:26px 26px 0;aspect-ratio:16/9;padding:6%;background:#fff8;border-radius:12px 12px 0 0}.fold svg{width:100%;height:100%}</style>
-<script type="importmap">{"imports":{"three":"./world/vendor/three.module.min.js"}}</script>
+<link rel="stylesheet" href="world/world.css?v=1aebe053">
+<script>document.documentElement.classList.add("js"); window.fold = (...a) => (fold.q ??= []).push(a);</script>
+<script type="importmap">{"imports":{"three":"./world/vendor/three.module.min.js","paper":"./world/paper.js?v=5a022493"}}</script>
+<link rel="modulepreload" href="world/vendor/three.module.min.js" onload="fold('three')" onerror="fold('stop')">
 <script type="module" src="assets/demos.js?v=b5b3f8cb"></script>
-<script type="module" src="world/world.js?v=448daf71"></script>
+<script type="module" src="world/world.js?v=be1e91b5" onerror="fold('stop')"></script>
 </head>
 <body>
 <a class="skip" href="#interface">Skip to content</a>
 <canvas id="scene" aria-hidden="true"></canvas>
-<div class="veil" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#ff5d47" d="M4 20 34 26 22 42z"/><path fill="#e0402c" d="M34 26 60 14 40 44 22 42z"/><path fill="#ff8f7d" d="M34 26 30 4 48 20z"/><path fill="#17203d" d="M22 42 40 44 28 60z"/></svg></div>
+<div class="veil" aria-hidden="true"><div><svg class="paper" viewBox="0 0 200 200" stroke-width="1.2" stroke-linejoin="round"><polygon/><polygon/><polygon/><polygon/><polygon/><polygon/><polygon/><polygon/></svg><svg class="stack" viewBox="0 0 200 104"><g><path fill="#fff" stroke="#fff" d="M100 46 172 73 100 100 28 73z"/><path fill="#3d4f8f" stroke="#3d4f8f" d="M100 42 172 69 100 96 28 69z"/></g><g><path fill="#fff" stroke="#fff" d="M100 39 172 66 100 93 28 66z"/><path fill="#ff86b3" stroke="#ff86b3" d="M100 35 172 62 100 89 28 62z"/></g><g><path fill="#fff" stroke="#fff" d="M100 32 172 59 100 86 28 59z"/><path fill="#8f6df2" stroke="#8f6df2" d="M100 28 172 55 100 82 28 55z"/></g><g><path fill="#fff" stroke="#fff" d="M100 25 172 52 100 79 28 52z"/><path fill="#ffc42e" stroke="#ffc42e" d="M100 21 172 48 100 75 28 48z"/></g><g><path fill="#fff" stroke="#fff" d="M100 18 172 45 100 72 28 45z"/><path fill="#3f9bff" stroke="#3f9bff" d="M100 14 172 41 100 68 28 41z"/></g><g><path fill="#fff" stroke="#fff" d="M100 11 172 38 100 65 28 38z"/><path fill="#ff7a66" stroke="#ff7a66" d="M100 7 172 34 100 61 28 34z"/></g></svg><p>Folding your request</p></div></div>
+<script>(() => {
+  const veil = document.querySelector(".veil"), root = document.documentElement, early = window.fold.q ?? [], done = new Set(), quick = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let again = !!location.hash; try { again ||= sessionStorage.folded; sessionStorage.folded = 1; } catch { /* private mode */ }
+  const facets = [...veil.querySelectorAll(".paper polygon")], stack = [...veil.querySelectorAll(".stack g")], bird = veil.querySelector(".paper");
+  // Nine points of the square (top, right, bottom, left, four edge middles, centre), through the first three folds.
+  const P = [[100, 20, 180, 100, 100, 180, 20, 100, 140, 60, 60, 60, 60, 140, 140, 140, 100, 100], [100, 180, 180, 100, 100, 180, 20, 100, 140, 140, 60, 140, 60, 140, 140, 140, 100, 100], [100, 180, 100, 180, 100, 180, 100, 180, 140, 140, 60, 140, 60, 140, 140, 140, 100, 100], [100, 180, 100, 180, 100, 180, 100, 180, 122, 120, 78, 120, 78, 120, 122, 120, 100, 92]];
+  const uses = [[1, 7, 8], [8, 1, 4], [8, 7, 2], [5, 8, 0], [6, 8, 2], [3, 5, 8], [3, 8, 6], [8, 0, 4]]; // tail, far wing, body right, body left, belly, neck, head, near wing
+  const poses = P.map((p) => uses.map((u) => u.flatMap((k) => [p[k * 2], p[k * 2 + 1]]))).concat([
+    [[112, 182, 126, 112, 100, 120], [100, 98, 110, 24, 124, 110], [100, 96, 126, 112, 100, 150], [74, 112, 100, 96, 100, 150], [84, 122, 116, 122, 100, 150], [88, 182, 74, 112, 100, 120], [88, 182, 92, 172, 84, 172], [92, 104, 92, 20, 118, 106]],
+    [[176, 58, 136, 112, 116, 124], [102, 104, 116, 24, 126, 110], [100, 104, 138, 112, 100, 146], [64, 112, 100, 104, 100, 146], [84, 122, 118, 124, 100, 146], [38, 58, 64, 112, 84, 122], [38, 58, 46, 74, 34, 64], [92, 108, 96, 20, 122, 108]],
+    [[180, 54, 140, 112, 118, 124], [104, 104, 152, 30, 128, 110], [100, 104, 140, 112, 100, 146], [62, 112, 100, 104, 100, 146], [84, 122, 118, 124, 100, 146], [34, 58, 62, 112, 84, 122], [34, 58, 41, 71, 12, 74], [92, 108, 82, 18, 126, 108]]]);
+  const down = poses[6].map((f, i) => i === 1 ? [104, 104, 156, 128, 128, 110] : i === 7 ? [92, 108, 74, 150, 126, 108] : f);
+  const flat = ["ff6a54", "ff7561", "ff6a54", "ff7561", "ff6a54", "ff7561", "ff6a54", "ff7561"], made = ["dc3d28", "ff8a76", "dc3d28", "f4553d", "b9301f", "ff6a54", "17203d", "ffb9ac"];
+  const hex = (c) => [0, 2, 4].map((i) => parseInt(c.slice(i, i + 2), 16)), mix = (a, b, k) => a.map((x, i) => x + (b[i] - x) * k);
+  const draw = (a, b, k, tone) => facets.forEach((f, i) => { f.setAttribute("points", mix(a[i], b[i], k).map((n) => n.toFixed(1)).join(" ")); const c = `rgb(${mix(hex(flat[i]), hex(made[i]), i === 6 ? Math.max(0, tone * 6 - 5) : Math.min(1, tone * 1.6)).map(Math.round)})`; f.setAttribute("fill", c); f.setAttribute("stroke", c); });
+  let at = 0, last = performance.now(), aim, gone = false, beat = 0;
+  const end = () => { root.classList.add("ready"); gone = true; setTimeout(() => veil.remove(), 700); };
+  const leave = () => {
+    veil.classList.add("off"); const to = aim?.(), r = bird.getBoundingClientRect(); if (quick) return end();
+    const x = to ? to[0] - r.x - r.width / 2 : innerWidth * .3, y = to ? to[1] - r.y - r.height / 2 : -innerHeight * .7, big = to ? Math.max(.42, Math.min(innerWidth, 1500) / 1500 * .8) : .5;
+    bird.animate([{ transform: "none" }, { transform: `translate(${x * .35}px, ${Math.min(y, 0) * .6 - 90}px) rotate(7deg) scale(${(1 + big) / 2})`, offset: .5 }, { transform: `translate(${x}px, ${y}px) scale(${big})` }], { duration: again ? 450 : 750, easing: "cubic-bezier(.45,.05,.35,1)", fill: "forwards" }).finished.then(end, end);
+  };
+  const step = (now) => {
+    if (gone && !veil.isConnected) return; const dt = Math.max(0, Math.min(.05, (now - last) / 1000)), goal = done.has("scene") ? 6 : Math.min(5, done.size); last = now;
+    if (at < 6) { const next = Math.min(goal, Math.floor(at) + 1); at = Math.min(next, at + dt / (again ? .07 : done.has("scene") ? .13 : .27)); if (at < next || at === Math.floor(at)) { const i = Math.min(5, Math.floor(at)), k = at - i, e = k * k * (3 - 2 * k); draw(poses[i], poses[i + 1], e, at / 6); } stack.forEach((g, i) => g.classList.toggle("in", at > i + .3)); if (at === 6) leave(); }
+    else { beat += dt * 13; draw(poses[6], down, (1 - Math.cos(beat)) / 2, 1); }
+    requestAnimationFrame(step);
+  };
+  window.fold = (part, where) => { if (gone) return; if (part === "stop") return end(); done.add(part); if (where) aim = where; if (quick && part === "scene") { at = 6; leave(); } };
+  draw(poses[quick ? 6 : 0], poses[quick ? 6 : 1], 0, quick ? 1 : 0); if (quick) stack.forEach((g) => g.classList.add("in")); else requestAnimationFrame(step);
+  early.forEach((a) => window.fold(...a)); fold("page"); document.fonts?.ready.then(() => fold("fonts"));
+  setTimeout(() => { if (!done.has("scene")) window.fold("stop"); }, 12000); // never keep anyone waiting behind it
+})();
+</script>
 <header class="bar">
   <a class="me" href="#top">Satakshi Bhadwal</a>
   <a class="btn" href="simple/">Simple<span class="long">&nbsp;version</span></a>
@@ -83,7 +120,7 @@
 <section class="work" id="work">
   <h2>Where I did this for real</h2>
   <p>Live platforms for travel and retail clients, and one backend you can read on GitHub.</p>
-  <ul class="jobs"><li><a href="work/rockjumper/" style="--c:#ffe0d6"><figure><img src="assets/img/rock-tours.webp" alt="Tour listing with filters for destination, price and dates" width="1200" height="750" loading="lazy"></figure><div class="in"><h3>Rockjumper Birding Tours</h3><p>Moved a global birding-tour platform from PHP to Node.js with zero downtime, then added an AI chatbot and Stripe booking.</p></div></a></li><li><a href="work/oryx/" style="--c:#d6e9ff"><figure><img src="assets/img/oryx-tours.webp" alt="List of photo tours with large wildlife photographs" width="1200" height="750" loading="lazy"></figure><div class="in"><h3>ORYX Photo Tours</h3><p>Built the image pipeline and cloud setup behind a photography travel site: about 70% smaller images and 40% faster pages for international visitors.</p></div></a></li><li><a href="work/commerce/" style="--c:#ffeebd"><div class="fold"><svg viewBox="0 0 320 180" aria-hidden="true"><path fill="#fff" d="M40 60h110v100H40z"/><path fill="#ffc42e" d="M30 60 48 24h94l18 36z"/><path fill="#17203d" d="M60 92h30v68H60zM104 92h30v28h-30z"/><path fill="none" stroke="#17203d" stroke-width="4" stroke-dasharray="7 7" d="M160 105h54"/><path fill="#ff7a66" d="m222 78 34-15 34 15-34 15z"/><path fill="#e5523d" d="M222 78v46l34 16V93z"/><path fill="#c93d2a" d="M290 78v46l-34 16V93z"/></svg></div><div class="in"><h3>E-commerce platforms</h3><p>Custom shops, checkouts and order sync for more than five retail and service brands.</p></div></a></li><li><a href="work/blog-api/" style="--c:#e6defd"><div class="fold"><svg viewBox="0 0 320 180" aria-hidden="true"><path fill="#fff" d="M50 20h130v140H50z"/><path fill="#8f6df2" d="M70 42h90v36H70z"/><path stroke="#17203d" stroke-width="6" d="M70 98h90M70 116h90M70 134h54"/><path fill="#17203d" d="M205 60h84v52h-44l-22 22v-22h-18z"/><path fill="#ff7a66" d="M247 98l-15-15a9 9 0 0 1 15-9 9 9 0 0 1 15 9z"/></svg></div><div class="in"><h3>Blog API</h3><p>A REST API for a blog, with accounts, roles, comments, likes and image uploads.</p></div></a></li></ul>
+  <ul class="jobs"><li><a href="work/rockjumper/" style="--c:#ffe0d6"><img src="assets/img/cover-rockjumper.webp" alt="" width="1200" height="675" loading="lazy"><div class="in"><h3>Rockjumper Birding Tours</h3><p>Moved a global birding-tour platform from PHP to Node.js with zero downtime, then added an AI chatbot and Stripe booking.</p></div></a></li><li><a href="work/oryx/" style="--c:#d6e9ff"><img src="assets/img/cover-oryx.webp" alt="" width="1200" height="675" loading="lazy"><div class="in"><h3>ORYX Photo Tours</h3><p>Built the image pipeline and cloud setup behind a photography travel site: about 70% smaller images and 40% faster pages for international visitors.</p></div></a></li><li><a href="work/commerce/" style="--c:#ffeebd"><img src="assets/img/cover-commerce.webp" alt="" width="1200" height="675" loading="lazy"><div class="in"><h3>E-commerce platforms</h3><p>Custom shops, checkouts and order sync for more than five retail and service brands.</p></div></a></li><li><a href="work/blog-api/" style="--c:#e6defd"><img src="assets/img/cover-blog-api.webp" alt="" width="1200" height="675" loading="lazy"><div class="in"><h3>Blog API</h3><p>A REST API for a blog, with accounts, roles, comments, likes and image uploads.</p></div></a></li></ul>
 </section>
 <footer class="end"><div><h2>Hiring a full stack engineer?</h2><p class="acts"><a class="btn hot" href="mailto:satakshi.bhadwal.dev@gmail.com?subject=A%20role%20to%20discuss&amp;body=Hi%20Satakshi%2C%0D%0A%0D%0AI%20would%20love%20to%20connect%20about%20a%20full%20stack%20role%20we%20have.%0D%0A%0D%0A">Email me</a><a class="btn line" href="#top">Fly again</a></p></div></footer>
 </body>

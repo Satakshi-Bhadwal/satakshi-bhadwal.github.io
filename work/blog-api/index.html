@@ -6,10 +6,12 @@
 <title>Blog API | Satakshi Bhadwal</title>
 <meta name="description" content="A REST API for a blog, with accounts, roles, comments, likes and image uploads.">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<meta property="og:type" content="website"><meta property="og:title" content="Blog API | Satakshi Bhadwal"><meta property="og:description" content="A REST API for a blog, with accounts, roles, comments, likes and image uploads."><meta property="og:image" content="https://satakshi-bhadwal.github.io/assets/img/cover-blog-api.webp"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Figtree:wght@400..700&family=JetBrains+Mono:wght@400..700&display=swap">
 <link rel="stylesheet" href="../../assets/base.css?v=92f3c3bb">
-<link rel="stylesheet" href="../../assets/docs.css?v=fc16d7d3">
+<link rel="stylesheet" href="../../assets/docs.css?v=2a036bd8">
 <script type="module" src="../../assets/docs.js?v=7de6621b"></script>
 </head>
 <body>
@@ -18,7 +20,7 @@
 <header class="side">
   <a class="me" href="../../simple/">Satakshi Bhadwal</a>
   <nav aria-label="Main"><a href="../rockjumper/">Rockjumper Birding Tours</a><a href="../oryx/">ORYX Photo Tours</a><a href="../commerce/">E-commerce platforms</a><a href="../blog-api/" class="on" aria-current="page">Blog API</a></nav>
-  <a class="fly" href="../../"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#ff5d47" d="M4 20 34 26 22 42z"/><path fill="#e0402c" d="M34 26 60 14 40 44 22 42z"/><path fill="#ff8f7d" d="M34 26 30 4 48 20z"/><path fill="#17203d" d="M22 42 40 44 28 60z"/></svg><span>Fly through<i style="font-style:normal"> the stack</i></span></a>
+  <a class="fly" href="../../"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="4 6 184 150" stroke-width="1.2" stroke-linejoin="round"><path fill="#dc3d28" stroke="#dc3d28" d="M180 54 140 112 118 124z"/><path fill="#ff8a76" stroke="#ff8a76" d="M104 104 152 30 128 110z"/><path fill="#dc3d28" stroke="#dc3d28" d="M100 104 140 112 100 146z"/><path fill="#f4553d" stroke="#f4553d" d="M62 112 100 104 100 146z"/><path fill="#b9301f" stroke="#b9301f" d="M84 122 118 124 100 146z"/><path fill="#ff6a54" stroke="#ff6a54" d="M34 58 62 112 84 122z"/><path fill="#17203d" stroke="#17203d" d="M34 58 41 71 12 74z"/><path fill="#ffb9ac" stroke="#ffb9ac" d="M92 108 82 18 126 108z"/><path fill="#ff8a76" d="M92 108 82 18 104 63z"/></svg><span>Fly through<i style="font-style:normal"> the stack</i></span></a>
 </header>
 <main id="main">
 <article style="--c:#e6defd">
@@ -28,6 +30,7 @@
   <p class="lead">A REST API for a blog, with accounts, roles, comments, likes and image uploads.</p>
   <p class="acts"><a class="btn" href="https://github.com/satakshi-bhadwal/blog-api">Read the code on GitHub</a></p>
   <dl class="facts3"><div><dt>Built with</dt><dd>Node.js, Express, MongoDB</dd></div><div><dt>Access</dt><dd>JWT sign-in and roles</dd></div><div><dt>Code</dt><dd>Public on GitHub</dd></div></dl>
+  <div class="cover"><img src="../../assets/img/cover-blog-api.webp" alt="" width="1200" height="675"></div>
 </header>
 <section class="block"><h2>The problem</h2><p>Client code stays private, so this is a backend you can read. It covers sign-in, permissions, paging and file uploads, split into routes, controllers, models and middleware.</p></section>
 <section class="block"><h2>What I did</h2><dl class="facts"><div><dt>Accounts and roles</dt><dd>People sign in with a token. Only an admin can add categories.</dd></div><div><dt>Posts with images</dt><dd>Writers create posts and upload pictures. Only the author can edit a post.</dd></div><div><dt>Comments and reactions</dt><dd>Signed-in readers comment, like and dislike.</dd></div><div><dt>Paging</dt><dd>Posts come back a page at a time, with the total for the frontend.</dd></div></dl></section>

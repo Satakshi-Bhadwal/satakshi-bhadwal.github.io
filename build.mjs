@@ -8,7 +8,7 @@ const out = (f, s) => { mkdirSync(f.replace(/[^/]*$/, "") || ".", { recursive: t
 const mail = `mailto:${P.email}?subject=${encodeURIComponent(P.hello.subject)}&amp;body=${encodeURIComponent(P.hello.body.replace(/\n/g, "\r\n"))}`;
 const colours = ["#ff7a66", "#3f9bff", "#ffc42e", "#8f6df2", "#ff86b3", "#3d4f8f"], tints = { rockjumper: "#ffe0d6", oryx: "#d6e9ff", commerce: "#ffeebd", "blog-api": "#e6defd" };
 const bird = readFileSync("assets/icon.svg", "utf8").trim().replace("<svg ", '<svg aria-hidden="true" ');
-const head = (root, title, desc, css) => `<!doctype html>
+const head = (root, title, desc, css, share = "assets/share.jpg") => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -16,30 +16,33 @@ const head = (root, title, desc, css) => `<!doctype html>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="icon" href="${root}assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${root}assets/icon-180.png">
+<meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${P.site}${share}"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Figtree:wght@400..700&family=JetBrains+Mono:wght@400..700&display=swap">
 <link rel="stylesheet" href="${root}${v("assets/base.css")}">
 <link rel="stylesheet" href="${root}${v(css)}">`;
 const size = (f) => { const b = readFileSync(f), k = b.toString("latin1", 12, 16); return k === "VP8X" ? [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1] : [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff]; };
 const img = (root, [f, alt], lazy = true) => { const [w, h] = size("assets/img/" + f); return `<img src="${root}assets/img/${f}" alt="${esc(alt)}" width="${w}" height="${h}"${lazy ? ' loading="lazy"' : ""}>`; };
-// Projects without screenshots get a small paper drawing.
-const drawing = (w) => w.slug === "commerce"
-  ? `<svg viewBox="0 0 320 180" aria-hidden="true"><path fill="#fff" d="M40 60h110v100H40z"/><path fill="#ffc42e" d="M30 60 48 24h94l18 36z"/><path fill="#17203d" d="M60 92h30v68H60zM104 92h30v28h-30z"/><path fill="none" stroke="#17203d" stroke-width="4" stroke-dasharray="7 7" d="M160 105h54"/><path fill="#ff7a66" d="m222 78 34-15 34 15-34 15z"/><path fill="#e5523d" d="M222 78v46l34 16V93z"/><path fill="#c93d2a" d="M290 78v46l-34 16V93z"/></svg>`
-  : `<svg viewBox="0 0 320 180" aria-hidden="true"><path fill="#fff" d="M50 20h130v140H50z"/><path fill="#8f6df2" d="M70 42h90v36H70z"/><path stroke="#17203d" stroke-width="6" d="M70 98h90M70 116h90M70 134h54"/><path fill="#17203d" d="M205 60h84v52h-44l-22 22v-22h-18z"/><path fill="#ff7a66" d="M247 98l-15-15a9 9 0 0 1 15-9 9 9 0 0 1 15 9z"/></svg>`;
-const jobCard = (root, w, cls) => `<li><a href="${root}work/${w.slug}/" style="--c:${tints[w.slug]}">${w.images[0] ? (cls ? `<figure>${img(root, w.images[0])}</figure>` : img(root, w.images[0])) : `<div class="fold">${drawing(w)}</div>`}<div class="in"><h3>${esc(w.name)}</h3><p>${esc(w.line)}</p></div></a></li>`;
+// Every project has a paper cover, drawn by scripts/art/.
+const cover = (root, w, lazy) => img(root, [`cover-${w.slug}.webp`, ""], lazy);
+const jobCard = (root, w) => `<li><a href="${root}work/${w.slug}/" style="--c:${tints[w.slug]}">${cover(root, w)}<div class="in"><h3>${esc(w.name)}</h3><p>${esc(w.line)}</p></div></a></li>`;
 
 // ------------------------------------------------------------- interactive
+const veil = `<div class="veil" aria-hidden="true"><div><svg class="paper" viewBox="0 0 200 200" stroke-width="1.2" stroke-linejoin="round">${"<polygon/>".repeat(8)}</svg><svg class="stack" viewBox="0 0 200 104">${[...colours].reverse().map((c, i) => `<g><path fill="#fff" stroke="#fff" d="M100 ${46 - i * 7} 172 ${73 - i * 7} 100 ${100 - i * 7} 28 ${73 - i * 7}z"/><path fill="${c}" stroke="${c}" d="M100 ${42 - i * 7} 172 ${69 - i * 7} 100 ${96 - i * 7} 28 ${69 - i * 7}z"/></g>`).join("")}</svg><p>Folding your request</p></div></div>`;
 const title = `${P.name}, ${P.title}`;
 out("index.html", `${head("", title, P.intro, "world/world.css")}
-<style>.fold{margin:26px 26px 0;aspect-ratio:16/9;padding:6%;background:#fff8;border-radius:12px 12px 0 0}.fold svg{width:100%;height:100%}</style>
-<script type="importmap">{"imports":{"three":"./world/vendor/three.module.min.js"}}</script>
+<script>document.documentElement.classList.add("js"); window.fold = (...a) => (fold.q ??= []).push(a);</script>
+<script type="importmap">{"imports":{"three":"./world/vendor/three.module.min.js","paper":"./${v("world/paper.js")}"}}</script>
+<link rel="modulepreload" href="world/vendor/three.module.min.js" onload="fold('three')" onerror="fold('stop')">
 <script type="module" src="${v("assets/demos.js")}"></script>
-<script type="module" src="${v("world/world.js")}"></script>
+<script type="module" src="${v("world/world.js")}" onerror="fold('stop')"></script>
 </head>
 <body>
 <a class="skip" href="#interface">Skip to content</a>
 <canvas id="scene" aria-hidden="true"></canvas>
-<div class="veil" aria-hidden="true">${bird}</div>
+${veil}
+<script>${readFileSync("world/loader.js", "utf8").replace(/^\/\/.*\n/, "")}</script>
 <header class="bar">
   <a class="me" href="#top">${esc(P.name)}</a>
   <a class="btn" href="simple/">Simple<span class="long">&nbsp;version</span></a>
@@ -69,7 +72,7 @@ ${layers.map((l, i) => `  <section class="step" id="${l.id}"><div class="card">
 <section class="work" id="work">
   <h2>Where I did this for real</h2>
   <p>Live platforms for travel and retail clients, and one backend you can read on GitHub.</p>
-  <ul class="jobs">${work.map((w) => jobCard("", w, true)).join("")}</ul>
+  <ul class="jobs">${work.map((w) => jobCard("", w)).join("")}</ul>
 </section>
 <footer class="end"><div><h2>Hiring a full stack engineer?</h2><p class="acts"><a class="btn hot" href="${mail}">Email me</a><a class="btn line" href="#top">Fly again</a></p></div></footer>
 </body>
@@ -78,7 +81,7 @@ ${layers.map((l, i) => `  <section class="step" id="${l.id}"><div class="card">
 
 // ------------------------------------------------------------------ simple
 const nav = [["about", "About"], ["experience", "Experience"], ["projects", "Projects"], ["skills", "Skills"], ["contact", "Contact"]];
-const docs = (root, t, desc, body, menu) => `${head(root, t, desc, "assets/docs.css")}
+const docs = (root, t, desc, body, menu, share) => `${head(root, t, desc, "assets/docs.css", share)}
 <script type="module" src="${root}${v("assets/docs.js")}"></script>${body.includes("data-demo") ? `\n<script type="module" src="${root}${v("assets/demos.js")}"></script>` : ""}
 </head>
 <body>
@@ -143,6 +146,7 @@ work.forEach((w, i) => {
   <p class="lead">${esc(w.line)}</p>
   <p class="acts">${w.live ? `<a class="btn" href="${w.live}">Visit the live site</a>` : ""}${w.repo ? `<a class="btn" href="${w.repo}">Read the code on GitHub</a>` : ""}</p>
   <dl class="facts3">${w.facts.map(([k, x]) => `<div><dt>${esc(k)}</dt><dd>${esc(x)}</dd></div>`).join("")}</dl>
+  <div class="cover">${cover(root, w, false)}</div>
 </header>
 <section class="block"><h2>The problem</h2><p>${esc(w.problem)}</p></section>
 <section class="block"><h2>What I did</h2><dl class="facts">${w.did.map(([k, x]) => `<div><dt>${esc(k)}</dt><dd>${esc(x)}</dd></div>`).join("")}</dl></section>
@@ -152,6 +156,6 @@ ${w.endpoints ? `<section class="block"><h2>What the API offers</h2><table class
 ${w.images.length ? `<section class="block"><h2>The live site</h2><div class="shots">${w.images.map((im) => `<figure>${img(root, im)}<figcaption>${esc(im[2])}</figcaption></figure>`).join("")}</div></section>` : ""}
 <section class="block"><h2>Built with</h2><p>${esc(w.stack)}</p>${w.note ? `<p style="margin-top:12px">${esc(w.note)}</p>` : ""}</section>
 <a class="next" href="../${next.slug}/">Next project<strong>${esc(next.name)}</strong></a>
-</article>`, work.map((x) => `<a href="../${x.slug}/"${x === w ? ' class="on" aria-current="page"' : ""}>${esc(x.name)}</a>`).join("")));
+</article>`, work.map((x) => `<a href="../${x.slug}/"${x === w ? ' class="on" aria-current="page"' : ""}>${esc(x.name)}</a>`).join(""), `assets/img/cover-${w.slug}.webp`));
 });
 console.log(`Built both versions and ${work.length} project pages.`);

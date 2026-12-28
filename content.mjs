@@ -3,7 +3,7 @@ export const person = {
   name: "Satakshi Bhadwal", title: "Full Stack Engineer", place: "Mohali, India",
   email: "satakshi.bhadwal.dev@gmail.com",
   linkedin: "https://linkedin.com/in/satakshi-bhadwal", github: "https://github.com/satakshi-bhadwal",
-  resume: "assets/Satakshi-Bhadwal-Resume.pdf",
+  site: "https://satakshi-bhadwal.github.io/", resume: "assets/Satakshi-Bhadwal-Resume.pdf",
   headline: "I build every layer of the web.",
   intro: "Full stack engineer with 4+ years on production platforms for travel, e-commerce and SaaS clients. I work from the React screen down to the AWS server, and own what I ship.",
   hello: { subject: "A role to discuss", body: "Hi Satakshi,\n\nI would love to connect about a full stack role we have.\n\n" },

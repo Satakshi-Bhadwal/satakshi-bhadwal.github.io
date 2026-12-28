@@ -6,10 +6,12 @@
 <title>Rockjumper Birding Tours | Satakshi Bhadwal</title>
 <meta name="description" content="Moved a global birding-tour platform from PHP to Node.js with zero downtime, then added an AI chatbot and Stripe booking.">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<meta property="og:type" content="website"><meta property="og:title" content="Rockjumper Birding Tours | Satakshi Bhadwal"><meta property="og:description" content="Moved a global birding-tour platform from PHP to Node.js with zero downtime, then added an AI chatbot and Stripe booking."><meta property="og:image" content="https://satakshi-bhadwal.github.io/assets/img/cover-rockjumper.webp"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Figtree:wght@400..700&family=JetBrains+Mono:wght@400..700&display=swap">
 <link rel="stylesheet" href="../../assets/base.css?v=92f3c3bb">
-<link rel="stylesheet" href="../../assets/docs.css?v=fc16d7d3">
+<link rel="stylesheet" href="../../assets/docs.css?v=2a036bd8">
 <script type="module" src="../../assets/docs.js?v=7de6621b"></script>
 <script type="module" src="../../assets/demos.js?v=b5b3f8cb"></script>
 </head>
@@ -19,7 +21,7 @@
 <header class="side">
   <a class="me" href="../../simple/">Satakshi Bhadwal</a>
   <nav aria-label="Main"><a href="../rockjumper/" class="on" aria-current="page">Rockjumper Birding Tours</a><a href="../oryx/">ORYX Photo Tours</a><a href="../commerce/">E-commerce platforms</a><a href="../blog-api/">Blog API</a></nav>
-  <a class="fly" href="../../"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#ff5d47" d="M4 20 34 26 22 42z"/><path fill="#e0402c" d="M34 26 60 14 40 44 22 42z"/><path fill="#ff8f7d" d="M34 26 30 4 48 20z"/><path fill="#17203d" d="M22 42 40 44 28 60z"/></svg><span>Fly through<i style="font-style:normal"> the stack</i></span></a>
+  <a class="fly" href="../../"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="4 6 184 150" stroke-width="1.2" stroke-linejoin="round"><path fill="#dc3d28" stroke="#dc3d28" d="M180 54 140 112 118 124z"/><path fill="#ff8a76" stroke="#ff8a76" d="M104 104 152 30 128 110z"/><path fill="#dc3d28" stroke="#dc3d28" d="M100 104 140 112 100 146z"/><path fill="#f4553d" stroke="#f4553d" d="M62 112 100 104 100 146z"/><path fill="#b9301f" stroke="#b9301f" d="M84 122 118 124 100 146z"/><path fill="#ff6a54" stroke="#ff6a54" d="M34 58 62 112 84 122z"/><path fill="#17203d" stroke="#17203d" d="M34 58 41 71 12 74z"/><path fill="#ffb9ac" stroke="#ffb9ac" d="M92 108 82 18 126 108z"/><path fill="#ff8a76" d="M92 108 82 18 104 63z"/></svg><span>Fly through<i style="font-style:normal"> the stack</i></span></a>
 </header>
 <main id="main">
 <article style="--c:#ffe0d6">
@@ -29,6 +31,7 @@
   <p class="lead">Moved a global birding-tour platform from PHP to Node.js with zero downtime, then added an AI chatbot and Stripe booking.</p>
   <p class="acts"><a class="btn" href="https://tours.rockjumperbirding.com/tours/guaranteed-tours">Visit the live site</a></p>
   <dl class="facts3"><div><dt>Platform</dt><dd>300+ scheduled tours a year</dd></div><div><dt>Migration</dt><dd>PHP to Node.js, zero downtime</dd></div><div><dt>Booking</dt><dd>Several currencies, deposits, pay later</dd></div></dl>
+  <div class="cover"><img src="../../assets/img/cover-rockjumper.webp" alt="" width="1200" height="675"></div>
 </header>
 <section class="block"><h2>The problem</h2><p>Rockjumper runs birding tours on every continent. Its platform ran on legacy PHP and needed to be easier to maintain and grow. It also had to stay online while it was being replaced, because guests browse and book from all over the world.</p></section>
 <section class="block"><h2>What I did</h2><dl class="facts"><div><dt>Moved the platform to Node.js</dt><dd>Led the migration end to end and rebuilt the core REST APIs in Node.js and Express.js, with every existing feature kept.</dd></div><div><dt>Added an AI chatbot</dt><dd>Designed and shipped a RAG chatbot with the OpenAI API, embeddings and vector storage. It answers questions about tours, destinations and booking policies from the company's own documents.</dd></div><div><dt>Built the booking flow</dt><dd>Stripe payments with several currencies, deposits and pay later.</dd></div><div><dt>Built a workflow for tour guides</dt><dd>Assignments, availability and scheduling in one place.</dd></div><div><dt>Automated the emails</dt><dd>Booking messages, reminders and special offers go out by themselves.</dd></div></dl></section>
