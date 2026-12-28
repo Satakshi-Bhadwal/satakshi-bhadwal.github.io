@@ -1,0 +1,67 @@
+{
+  "Frontend": [
+    "JavaScript (ES6+)",
+    "TypeScript",
+    "React.js",
+    "Next.js",
+    "HTML5",
+    "CSS3",
+    "Tailwind CSS",
+    "jQuery",
+    "responsive design",
+    "Web Vitals",
+    "accessibility (WCAG)"
+  ],
+  "Backend": [
+    "Node.js",
+    "Express.js",
+    "NestJS",
+    "PHP",
+    "REST APIs",
+    "GraphQL",
+    "webhooks",
+    "microservices",
+    "event-driven architecture",
+    "Swagger/OpenAPI"
+  ],
+  "Databases": [
+    "MySQL",
+    "PostgreSQL",
+    "MongoDB",
+    "Redis",
+    "query optimization",
+    "indexing",
+    "schema design",
+    "data migration"
+  ],
+  "Cloud and DevOps": [
+    "AWS (EC2, S3, Lambda, CloudFront, API Gateway, CloudWatch, IAM)",
+    "Cloudflare CDN",
+    "Docker",
+    "Nginx",
+    "CI/CD",
+    "GitHub Actions",
+    "Linux"
+  ],
+  "Security and payments": [
+    "JWT",
+    "OAuth2",
+    "RBAC",
+    "rate limiting",
+    "webhook idempotency",
+    "Stripe",
+    "payment gateways"
+  ],
+  "Testing and practices": [
+    "Jest",
+    "Postman",
+    "unit and integration testing",
+    "Git",
+    "Agile",
+    "Scrum",
+    "code reviews",
+    "system design",
+    "WordPress",
+    "WooCommerce"
+  ]
+}

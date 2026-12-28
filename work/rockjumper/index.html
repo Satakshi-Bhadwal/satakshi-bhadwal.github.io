@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rockjumper Birding Tours | Satakshi Bhadwal</title>
+<meta name="description" content="Moved a global birding-tour platform from PHP to Node.js with zero downtime, then added an AI chatbot and Stripe booking.">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Figtree:wght@400..700&family=JetBrains+Mono:wght@400..700&display=swap">
+<link rel="stylesheet" href="../../assets/base.css?v=92f3c3bb">
+<link rel="stylesheet" href="../../assets/docs.css?v=fc16d7d3">
+<script type="module" src="../../assets/docs.js?v=7de6621b"></script>
+<script type="module" src="../../assets/demos.js?v=b5b3f8cb"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<header class="side">
+  <a class="me" href="../../simple/">Satakshi Bhadwal</a>
+  <nav aria-label="Main"><a href="../rockjumper/" class="on" aria-current="page">Rockjumper Birding Tours</a><a href="../oryx/">ORYX Photo Tours</a><a href="../commerce/">E-commerce platforms</a><a href="../blog-api/">Blog API</a></nav>
+  <a class="fly" href="../../"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#ff5d47" d="M4 20 34 26 22 42z"/><path fill="#e0402c" d="M34 26 60 14 40 44 22 42z"/><path fill="#ff8f7d" d="M34 26 30 4 48 20z"/><path fill="#17203d" d="M22 42 40 44 28 60z"/></svg><span>Fly through<i style="font-style:normal"> the stack</i></span></a>
+</header>
+<main id="main">
+<article style="--c:#ffe0d6">
+<header class="head">
+  <p class="up"><a href="../../simple/#projects">All projects</a></p>
+  <h1>Rockjumper Birding Tours</h1>
+  <p class="lead">Moved a global birding-tour platform from PHP to Node.js with zero downtime, then added an AI chatbot and Stripe booking.</p>
+  <p class="acts"><a class="btn" href="https://tours.rockjumperbirding.com/tours/guaranteed-tours">Visit the live site</a></p>
+  <dl class="facts3"><div><dt>Platform</dt><dd>300+ scheduled tours a year</dd></div><div><dt>Migration</dt><dd>PHP to Node.js, zero downtime</dd></div><div><dt>Booking</dt><dd>Several currencies, deposits, pay later</dd></div></dl>
+</header>
+<section class="block"><h2>The problem</h2><p>Rockjumper runs birding tours on every continent. Its platform ran on legacy PHP and needed to be easier to maintain and grow. It also had to stay online while it was being replaced, because guests browse and book from all over the world.</p></section>
+<section class="block"><h2>What I did</h2><dl class="facts"><div><dt>Moved the platform to Node.js</dt><dd>Led the migration end to end and rebuilt the core REST APIs in Node.js and Express.js, with every existing feature kept.</dd></div><div><dt>Added an AI chatbot</dt><dd>Designed and shipped a RAG chatbot with the OpenAI API, embeddings and vector storage. It answers questions about tours, destinations and booking policies from the company's own documents.</dd></div><div><dt>Built the booking flow</dt><dd>Stripe payments with several currencies, deposits and pay later.</dd></div><div><dt>Built a workflow for tour guides</dt><dd>Assignments, availability and scheduling in one place.</dd></div><div><dt>Automated the emails</dt><dd>Booking messages, reminders and special offers go out by themselves.</dd></div></dl></section>
+<section class="block"><h2>How it fits together</h2><ol class="flow"><li><b>Visitor</b>Searches and books</li><li><b>Node.js API</b>Tours, bookings, guides</li><li><b>Services</b>Stripe, OpenAI, email</li><li><b>Database</b>One source of truth</li></ol></section>
+<section class="block"><h2>Try it</h2><div class="trydemo"><div><h3>How a migration avoids downtime</h3><div data-demo="migrate"></div></div><div><h3>How the chatbot finds its answer</h3><div data-demo="chat"></div></div><div><h3>Why a payment is never counted twice</h3><div data-demo="pay"></div></div></div></section>
+
+<section class="block"><h2>The live site</h2><div class="shots"><figure><img src="../../assets/img/rock-tours.webp" alt="Tour listing with filters for destination, price and dates" width="1200" height="750" loading="lazy"><figcaption>Guests filter tours by destination, price and date.</figcaption></figure><figure><img src="../../assets/img/rock-tour.webp" alt="A tour page with departures, spaces left and prices in several currencies" width="1200" height="750" loading="lazy"><figcaption>Each departure shows spaces left and prices in several currencies.</figcaption></figure><figure><img src="../../assets/img/rock-calendar.webp" alt="Tour calendar organised by year and month" width="1200" height="750" loading="lazy"><figcaption>The tour calendar, by year and month.</figcaption></figure></div></section>
+<section class="block"><h2>Built with</h2><p>Node.js, Express.js, PHP, REST APIs, OpenAI API, embeddings, vector storage, Stripe, webhooks</p></section>
+<a class="next" href="../oryx/">Next project<strong>ORYX Photo Tours</strong></a>
+</article>
+</main>
+</div>
+</body>
+</html>

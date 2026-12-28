@@ -1,0 +1,1 @@
+{"version":"0.0.1","configurations":[{"name":"satakshi","runtimeExecutable":"node","runtimeArgs":["scripts/serve.mjs","8470"],"port":8470}]}

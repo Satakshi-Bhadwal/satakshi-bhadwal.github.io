@@ -1,0 +1,32 @@
+{
+  "company": "Tech Prastish Software Solutions Pvt. Ltd.",
+  "role": "Full Stack Engineer",
+  "dates": "Apr 2022 – Present",
+  "projects": [
+    {
+      "name": "Rockjumper Birding Tours, lead engineer",
+      "points": [
+        "Led the migration of a global birding-tour platform from legacy PHP to Node.js and Express.js, with zero downtime and every feature kept.",
+        "Designed and shipped a RAG chatbot with the OpenAI API, embeddings and vector storage. It answers questions on tours, destinations and booking policies.",
+        "Built Stripe booking for 300+ scheduled tours a year, with several currencies, deposits and pay later.",
+        "Built the tour-guide workflow for assignments, availability and scheduling, plus automated booking and promotional emails."
+      ]
+    },
+    {
+      "name": "ORYX Photo Tours, full stack and cloud",
+      "points": [
+        "Built a serverless image pipeline on AWS Lambda and S3 that cut image sizes by about 70% with no visible quality loss.",
+        "Served images through Cloudflare's edge cache, so pages load about 40% faster for international visitors.",
+        "Set up and secured AWS EC2, and automated testing and deployment with GitHub Actions."
+      ]
+    },
+    {
+      "name": "E-commerce and client platforms, 5+ clients",
+      "points": [
+        "Built Node.js APIs and event-driven webhooks for real-time orders and inventory.",
+        "Wrote PHP plugins and WooCommerce features: custom checkout, dynamic pricing and role-based access.",
+        "Connected payment gateways and shipping APIs, and moved data between platforms."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog API | Satakshi Bhadwal</title>
+<meta name="description" content="A REST API for a blog, with accounts, roles, comments, likes and image uploads.">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Figtree:wght@400..700&family=JetBrains+Mono:wght@400..700&display=swap">
+<link rel="stylesheet" href="../../assets/base.css?v=92f3c3bb">
+<link rel="stylesheet" href="../../assets/docs.css?v=fc16d7d3">
+<script type="module" src="../../assets/docs.js?v=7de6621b"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<header class="side">
+  <a class="me" href="../../simple/">Satakshi Bhadwal</a>
+  <nav aria-label="Main"><a href="../rockjumper/">Rockjumper Birding Tours</a><a href="../oryx/">ORYX Photo Tours</a><a href="../commerce/">E-commerce platforms</a><a href="../blog-api/" class="on" aria-current="page">Blog API</a></nav>
+  <a class="fly" href="../../"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#ff5d47" d="M4 20 34 26 22 42z"/><path fill="#e0402c" d="M34 26 60 14 40 44 22 42z"/><path fill="#ff8f7d" d="M34 26 30 4 48 20z"/><path fill="#17203d" d="M22 42 40 44 28 60z"/></svg><span>Fly through<i style="font-style:normal"> the stack</i></span></a>
+</header>
+<main id="main">
+<article style="--c:#e6defd">
+<header class="head">
+  <p class="up"><a href="../../simple/#projects">All projects</a></p>
+  <h1>Blog API</h1>
+  <p class="lead">A REST API for a blog, with accounts, roles, comments, likes and image uploads.</p>
+  <p class="acts"><a class="btn" href="https://github.com/satakshi-bhadwal/blog-api">Read the code on GitHub</a></p>
+  <dl class="facts3"><div><dt>Built with</dt><dd>Node.js, Express, MongoDB</dd></div><div><dt>Access</dt><dd>JWT sign-in and roles</dd></div><div><dt>Code</dt><dd>Public on GitHub</dd></div></dl>
+</header>
+<section class="block"><h2>The problem</h2><p>Client code stays private, so this is a backend you can read. It covers sign-in, permissions, paging and file uploads, split into routes, controllers, models and middleware.</p></section>
+<section class="block"><h2>What I did</h2><dl class="facts"><div><dt>Accounts and roles</dt><dd>People sign in with a token. Only an admin can add categories.</dd></div><div><dt>Posts with images</dt><dd>Writers create posts and upload pictures. Only the author can edit a post.</dd></div><div><dt>Comments and reactions</dt><dd>Signed-in readers comment, like and dislike.</dd></div><div><dt>Paging</dt><dd>Posts come back a page at a time, with the total for the frontend.</dd></div></dl></section>
+<section class="block"><h2>How it fits together</h2><ol class="flow"><li><b>Request</b>With a token</li><li><b>Middleware</b>Checks who you are</li><li><b>Controller</b>Does the work</li><li><b>MongoDB</b>Stores the result</li></ol></section>
+
+<section class="block"><h2>What the API offers</h2><table class="calls"><tbody><tr><td><code>POST</code></td><td><code>/auth/register</code></td><td>Create an account</td></tr><tr><td><code>POST</code></td><td><code>/auth/login</code></td><td>Sign in and get a token</td></tr><tr><td><code>GET</code></td><td><code>/auth/profile</code></td><td>The signed-in user</td></tr><tr><td><code>GET</code></td><td><code>/posts?page=1&amp;limit=10</code></td><td>Posts, a page at a time</td></tr><tr><td><code>POST</code></td><td><code>/posts</code></td><td>Create a post with an image</td></tr><tr><td><code>PUT</code></td><td><code>/posts/:id</code></td><td>Edit your own post</td></tr><tr><td><code>POST</code></td><td><code>/posts/:id/like</code></td><td>Like a post</td></tr><tr><td><code>POST</code></td><td><code>/comments/:postId</code></td><td>Add a comment</td></tr><tr><td><code>POST</code></td><td><code>/categories</code></td><td>Add a category, admins only</td></tr></tbody></table></section>
+
+<section class="block"><h2>Built with</h2><p>Node.js, Express.js, MongoDB, Mongoose, JWT, Multer</p></section>
+<a class="next" href="../rockjumper/">Next project<strong>Rockjumper Birding Tours</strong></a>
+</article>
+</main>
+</div>
+</body>
+</html>

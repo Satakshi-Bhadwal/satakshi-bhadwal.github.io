@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORYX Photo Tours | Satakshi Bhadwal</title>
+<meta name="description" content="Built the image pipeline and cloud setup behind a photography travel site: about 70% smaller images and 40% faster pages for international visitors.">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Figtree:wght@400..700&family=JetBrains+Mono:wght@400..700&display=swap">
+<link rel="stylesheet" href="../../assets/base.css?v=92f3c3bb">
+<link rel="stylesheet" href="../../assets/docs.css?v=fc16d7d3">
+<script type="module" src="../../assets/docs.js?v=7de6621b"></script>
+<script type="module" src="../../assets/demos.js?v=b5b3f8cb"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<header class="side">
+  <a class="me" href="../../simple/">Satakshi Bhadwal</a>
+  <nav aria-label="Main"><a href="../rockjumper/">Rockjumper Birding Tours</a><a href="../oryx/" class="on" aria-current="page">ORYX Photo Tours</a><a href="../commerce/">E-commerce platforms</a><a href="../blog-api/">Blog API</a></nav>
+  <a class="fly" href="../../"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#ff5d47" d="M4 20 34 26 22 42z"/><path fill="#e0402c" d="M34 26 60 14 40 44 22 42z"/><path fill="#ff8f7d" d="M34 26 30 4 48 20z"/><path fill="#17203d" d="M22 42 40 44 28 60z"/></svg><span>Fly through<i style="font-style:normal"> the stack</i></span></a>
+</header>
+<main id="main">
+<article style="--c:#d6e9ff">
+<header class="head">
+  <p class="up"><a href="../../simple/#projects">All projects</a></p>
+  <h1>ORYX Photo Tours</h1>
+  <p class="lead">Built the image pipeline and cloud setup behind a photography travel site: about 70% smaller images and 40% faster pages for international visitors.</p>
+  <p class="acts"><a class="btn" href="https://www.oryxphoto.com/photo-tours/">Visit the live site</a></p>
+  <dl class="facts3"><div><dt>Image size</dt><dd>About 70% smaller</dd></div><div><dt>Page load</dt><dd>About 40% faster abroad</dd></div><div><dt>Releases</dt><dd>Automated with GitHub Actions</dd></div></dl>
+</header>
+<section class="block"><h2>The problem</h2><p>ORYX sells trips to photographers, so the pictures have to look perfect. High-resolution photographs are also heavy, and visitors far from the server waited longest for them.</p></section>
+<section class="block"><h2>What I did</h2><dl class="facts"><div><dt>Built a serverless image pipeline</dt><dd>When someone uploads a photo to S3, an AWS Lambda function compresses and resizes it. Sizes dropped by about 70% with no visible loss.</dd></div><div><dt>Moved images closer to visitors</dt><dd>Optimized files are served from S3 through Cloudflare's edge cache. Pages load about 40% faster for international visitors.</dd></div><div><dt>Set up and secured the server</dt><dd>AWS EC2 for the Node.js backend, with security groups and IAM.</dd></div><div><dt>Automated releases</dt><dd>GitHub Actions tests and deploys every change.</dd></div></dl></section>
+<section class="block"><h2>How it fits together</h2><ol class="flow"><li><b>Upload</b>Full-size photo to S3</li><li><b>Lambda</b>Compress and resize</li><li><b>S3</b>Optimized files</li><li><b>Cloudflare</b>Served near the visitor</li></ol></section>
+<section class="block"><h2>Try it</h2><div class="trydemo"><div><h3>Compress a photo in your browser</h3><div data-demo="image"></div></div><div><h3>What happens after a push</h3><div data-demo="deploy"></div></div></div></section>
+
+<section class="block"><h2>The live site</h2><div class="shots"><figure><img src="../../assets/img/oryx-tours.webp" alt="List of photo tours with large wildlife photographs" width="1200" height="750" loading="lazy"><figcaption>Every departure leads with a photograph.</figcaption></figure><figure><img src="../../assets/img/oryx-home.webp" alt="ORYX Photo Tours home page with a full-screen photograph" width="1200" height="750" loading="lazy"><figcaption>The home page opens on a full-screen photograph.</figcaption></figure></div></section>
+<section class="block"><h2>Built with</h2><p>AWS Lambda, S3, EC2, IAM, Cloudflare CDN, Node.js, GitHub Actions</p></section>
+<a class="next" href="../commerce/">Next project<strong>E-commerce platforms</strong></a>
+</article>
+</main>
+</div>
+</body>
+</html>
