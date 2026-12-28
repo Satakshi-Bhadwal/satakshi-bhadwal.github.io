@@ -14,7 +14,7 @@ addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.open) { menu
 menu.addEventListener("click", (e) => { if (e.target.closest("a")) menu.open = false; });
 $("[data-copy]").onclick = async (e) => { const b = e.currentTarget; try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copied"; } catch { b.textContent = b.dataset.copy; } setTimeout(() => { b.textContent = "Copy email address"; }, 2500); };
 const bar = $(".bar"), over = () => bar.classList.toggle("over", $(".work").getBoundingClientRect().top < 60); addEventListener("scroll", over, { passive: true }); over();
-const steps = $$(".step"), rail = $$(".rail a");
+const steps = $$(".step"), rail = $$(".rail a"), route = $(".rail").style;
 let react = () => {};
 addEventListener("demo", (e) => {
   const step = e.target.closest(".step"), i = steps.indexOf(step); if (i < 1) return;
@@ -179,7 +179,7 @@ function frame(now) {
   sun.position.set(look.x + 7, look.y + 15, look.z + 8); sun.target.position.copy(look);
   const k = clamp(Math.floor(S), 0, 6); scene.background.lerpColors(skies[k], skies[k + 1], smoothstep(S - k, .3, .7)); scene.fog.color.copy(scene.background); document.body.style.setProperty("--bg", "#" + scene.background.getHexString());
   root.classList.toggle("inside", S > .5 && S < 6.5); const night = S > 5.5 && S < 6.5; if (night !== dark) { dark = night; root.classList.toggle("dark", dark); }
-  rail.forEach((r, i) => { const on = Math.round(S) === i + 1; if (r.classList.contains("on") !== on) { r.classList.toggle("on", on); on ? r.setAttribute("aria-current", "step") : r.removeAttribute("aria-current"); } });
+  route.setProperty("--at", clamp(S - 1, 0, 5).toFixed(3)); rail.forEach((r, i) => { const on = Math.round(S) === i + 1; if (r.classList.contains("on") !== on) { r.classList.toggle("on", on); on ? r.setAttribute("aria-current", "step") : r.removeAttribute("aria-current"); } });
   gl.render(scene, cam);
 }
 const shift = { x: null, y: 0 };

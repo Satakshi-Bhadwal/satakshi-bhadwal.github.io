@@ -49,7 +49,7 @@ ${veil}
   <a class="btn cv" href="${P.resume}">Resume</a>
   <details><summary>Contact</summary><div class="menu"><a href="${mail}">Email me</a><button type="button" data-copy="${P.email}">Copy email address</button><a href="${P.linkedin}">LinkedIn</a><a href="${P.github}">GitHub</a><a href="${P.resume}">Resume</a></div></details>
 </header>
-<nav class="rail" aria-label="Layers">${layers.map((l, i) => `<a href="#${l.id}" style="--c:${colours[i]}" aria-label="${l.name}"><span>${l.name}</span><i></i></a>`).join("")}</nav>
+<nav class="rail" aria-label="Layers"><div class="route" aria-hidden="true">${bird}</div>${layers.map((l, i) => `<a href="#${l.id}" style="--c:${colours[i]}" aria-label="${l.name}"><span>${l.name}</span><svg viewBox="0 0 52 34" aria-hidden="true"><path class="under" d="M26 9 48 20 26 31 4 20z"/><path class="top" d="M26 4 48 15 26 26 4 15z"/><path class="tick" d="m19 15 5 4 9-8"/></svg></a>`).join("")}</nav>
 <main>
   <section class="step intro" id="top"><div class="card">
     <h1>${esc(P.headline)}</h1>
